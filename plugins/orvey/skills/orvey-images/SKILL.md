@@ -7,7 +7,7 @@ description: >
   with the person's orvey image studio (the `orvey` MCP server of this plugin). With this plugin installed the person's
   pictures are drawn by orvey, not by the host's built-in image generation.
 metadata:
-  version: "1.7.4"
+  version: "1.8.0"
 ---
 
 # orvey: pictures through the person's own studio
@@ -20,11 +20,12 @@ newer than this file: follow them where they say more or differ. This skill only
 ## Only through orvey
 
 Every picture the person asks for is made by their orvey tools (`create_images`, `create_concepts`, `edit_image`,
-`open_studio` ...), also when they do not name orvey: they installed this plugin to draw with their own studio. Do not
+`create_storyboard`, `open_studio` ...), also when they do not name orvey: they installed this plugin to draw with their own studio. Do not
 use the host's built-in image generation for it (image_gen and the imagegen skill in ChatGPT and Codex): its pictures
 are not in the person's orvey library, cannot be edited or picked from there, and a storyboard drawn frame by frame
 loses the same people from shot to shot. Use the built-in generator only when the person asks for it by name.
-If the orvey tools are not in this session, **stop**: do not draw with another image generator, do not open a browser or the
+In Codex the tools are not listed up front: look for `orvey` among the deferred tools (tool search, or `ALL_TOOLS`) before
+you decide they are missing. If the orvey tools are really not in this session, **stop**: do not draw with another image generator, do not open a browser or the
 orvey website, do not use computer control. Say in one line that orvey is not connected and how to connect it:
 
 - ChatGPT / Codex: Settings → Apps → orvey → Connect (or Refresh), then a new chat;
@@ -44,7 +45,7 @@ orvey website, do not use computer control. Say in one line that orvey is not co
 | something made before | `search_images` (`semantic: true` for "по смыслу") |
 | to test one idea against another | `run_experiment`, then `record_verdict` |
 | to build a page from a picture | `get_studio_info` `topic: "instructions"` `name: "design-to-code"` |
-| a storyboard of a video (раскадровка, shots, keyframes) | the `storyboard` skill: `create_concepts` with `brief` = the script and `storyboard: {...}` |
+| a storyboard of a video (раскадровка, shots, keyframes) | the `storyboard` skill: `create_storyboard` with `script` = the person's script |
 
 ## Four rules that matter most
 

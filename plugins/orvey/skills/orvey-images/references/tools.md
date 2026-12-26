@@ -19,15 +19,17 @@ The server's own descriptions are authoritative (`tools/list`); this is the shor
   `upscale` (4K, details kept), `remove_background` (the subject on a transparent PNG; costs as one edit), `expand` (continue the picture to a new `aspect`),
   only when the person asks for that; `change` then adds their own words.
 - `create_concepts`: `brief`, `shared` (`refs`, `aspect` ...), `ideate` (`n`, default 4; `vary`: `idea` or `style`) or your
-  own `concepts`; `diversity`, `per_concept`, `dry_run`, `wait`, `name`.
-- `run_experiment`: `base` request + one `vary` axis (`axis`, `values`); `per_variant` 2-3. `get_experiment`, `record_verdict`.
+  own `concepts`; `ref_files`, `diversity`, `per_concept`, `dry_run`, `wait`, `name`.
+- `create_storyboard`: `script`, `refs` or `ref_files` with `ref_names`, `seconds`, `aspect`, `look`, `genre`, `example`, `tier`,
+  `dry_run`; with `id`: that storyboard (`redo`, or `rev` + `shots` to change it).
+- `run_experiment`: `base` request + one `vary` axis (`axis`, `values`); `per_variant` 2-3; read it with `wait_for_batch` (its `e_` id), then `record_verdict`.
 - `upload_reference`: `data` (base64), `url` (https), or `file`; with none of them an `upload_url` for
   `curl -sS -T shot.png '<upload_url>'`. Returns an `ast_` id.
 - `run_graph`: canvases the person built in the studio; `dry_run` first.
 
 ## Look and decide
 
-- `wait_for_batch`: `batch_id`, `until` (`done` or `picked`), `timeout`.
+- `wait_for_batch`: `batch_id` (a batch, concepts, a storyboard `sb_`, an experiment `e_`), `until` (`done` or `picked`), `timeout`.
 - `view_images`: up to 6 `ids`, or `batch_id` with `picked: true` or `keys`; `size` 512-1568.
 - `search_images`: `q`, `semantic`, `similar_to`, `folder`, `tag`, `favorite`, `min_rating`, `batch`, `limit`.
 - `analyze_image`: `kind` `palette`, `compare` (with `candidate`), `describe`, `critique`, `caption`.

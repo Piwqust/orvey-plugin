@@ -5,7 +5,7 @@ description: >
   "хочу сам порисовать", "покажи мои картинки" and wants to work with orvey by hand.
 argument-hint: "[batch id]"
 metadata:
-  version: "1.7.4"
+  version: "1.8.0"
 ---
 
 # orvey studio
